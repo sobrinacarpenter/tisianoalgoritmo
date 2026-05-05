@@ -17,27 +17,26 @@ public class Fecha
      */
     public Fecha(int dia, int mes, int año )
     {
-        // initialise instance variables
-        if (año==1582){
-        assert dia <= 30 && dia >= 15:"inserte una fecha valida";
-        assert mes <= 12 && mes >= 10: "inserte una fecha valida";
-        assert año <= 2026 && año >= 1582:"inserte una fecha valida";
-        this.dia = dia;
-        this.mes = mes;
-        this.año = año;
-        }
-         else {
-        assert mes <= 12 && mes > 0: "inserte una fecha valida";
-        assert dia <= 30 && dia > 0:"inserte una fecha valida";
-        assert año <= 2026 && año >= 1582:"inserte una fecha valida";
-        
-        this.dia = dia;
-        this.mes = mes;
-        this.año = año;
-    }
+      if((año % 4 == 0) && (año%100!=0) && (año%400==0))
+      {
+      }else if (mes == 1 && mes == 3 && mes == 5 && mes == 7 && mes==8 && mes == 10 && mes==12)
+      {
+            assert dia <=31 && dia >= 0: "ingrese fecha valida";
+      }
+      else if (mes == 11 && mes == 4 && mes == 6 && mes == 9 )
+      {
+            assert dia <=30 && dia >= 0: "ingrese fecha valida";
+      }
+      else if (mes == 2)
+      {
+            assert dia <=29 && dia >= 0: "ingrese fecha valida";
+      }
+           }
+      
+    
         
     }
     
 
 
-}
+
